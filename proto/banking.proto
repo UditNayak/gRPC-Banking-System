@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package banking;
+
+// =========================
+// Account Management Service
+// =========================
+service AccountManagementService {
+  rpc GetBalance (BalanceRequest) returns (BalanceResponse);
+  rpc UpdateBalance (UpdateBalanceRequest) returns (UpdateBalanceResponse);
+}
+
+// =========================
+// Transaction Service
+// =========================
+service TransactionService {
+  rpc InitiateTransfer (TransferRequest) returns (TransferResponse);
+  rpc GetTransactionHistory (TransactionHistoryRequest) returns (TransactionHistoryResponse);
+}
+
+// =========================
+// Message Definitions
+// =========================
+
+// Balance messages
+message BalanceRequest {
+  string user_id = 1;
+}
+
+message BalanceResponse {
+  string user_id = 1;
+  double balance = 2;
+  string message = 3;   // SUCCESS or ERROR
+}
+
+// Update balance messages
+message UpdateBalanceRequest {
+  string user_id = 1;
+  double amount = 2; // positive or negative
+}
+
+message UpdateBalanceResponse {
+  string user_id = 1;           
+  double previous_balance = 2;
+  double new_balance = 3;
+  string message = 4;
+}
+
+// Transfer messages
+message TransferRequest {
+  string from_user = 1;
+  string to_user = 2;
+  double amount = 3;
+}
+
+message TransferResponse {
+  string status = 1; // SUCCESS or FAILED
+  string message = 2; // Description of what happened
+}
+
+// Transaction history messages
+message TransactionHistoryRequest {
+  string user_id = 1;
+}
+
+message TransactionHistoryResponse {
+  string user_id = 1;
+  repeated TransactionEntry transactions = 2;
+}
+
+// Single transaction record
+message TransactionEntry {
+  string type = 1;        // "DEBIT" or "CREDIT"
+  double amount = 2;
+  string from_user = 3;
+  string to_user = 4;
+  string timestamp = 5;   // ISO timestamp string
+}

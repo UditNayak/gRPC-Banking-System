@@ -1,0 +1,63 @@
+# =========================
+# Python Cache & Bytecode
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.pkl
+
+# =========================
+# Virtual Environment
+# =========================
+venv/
+env/
+.venv/
+
+# =========================
+# gRPC Generated Files
+# =========================
+# If you don't want to commit generated proto files:
+# (Optional: remove if you want them in your repo)
+server/banking_pb2.py
+server/banking_pb2_grpc.py
+client/banking_pb2.py
+client/banking_pb2_grpc.py
+
+# =========================
+# IDE / Editor Files
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Logs & Temp Files
+# =========================
+*.log
+*.tmp
+*.bak
+
+# =========================
+# macOS / Windows System Files
+# =========================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# =========================
+# PyCharm / JetBrains
+# =========================
+*.iml
+*.ipr
+*.iws
+
+# =========================
+# Misc
+# =========================
+*.zip
+*.tar
+*.tar.gz
